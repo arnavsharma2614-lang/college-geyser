@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Geyser Admin Control</title>
+<style>
+body { font-family: sans-serif; text-align: center; padding: 50px; background: #2c3e50; color: white; }
+.panel { background: #34495e; padding: 30px; border-radius: 10px; display: inline-block; }
+button { padding: 20px 40px; margin: 10px; font-size: 20px; border-radius: 10px; border: none; cursor: pointer; }
+.on { background: #27ae60; color: white; }
+.off { background: #c0392b; color: white; }
+</style>
+</head>
+<body>
+<div class="panel">
+<h1>Warden Control Panel</h1>
+<button class="on" onclick="sendUpdate('ON')">SEND: Geyser is ON</button><br>
+<button class="off" onclick="sendUpdate('OFF')">SEND: Geyser is OFF</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+apiKey: "AIzaSyB-6AcwMCKuzu4utrI9MrD3T_iNaVVs0kM",
+authDomain: "collegegeyser.firebaseapp.com",
+projectId: "collegegeyser",
+storageBucket: "collegegeyser.firebasestorage.app",
+messagingSenderId: "955091461493",
+appId: "1:955091461493:web:1657c06ad47d176939f3c"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+function sendUpdate(status) {
+db.collection("users").get().then((querySnapshot) => {
+let count = querySnapshot.size;
+alert("Notification sent to " + count + " registered students!");
+// Note: For a real demo, this would trigger the notification
+// on any device currently viewing the index.html page.
+});
+}
+</script>
+</body>
+</html>

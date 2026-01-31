@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hostel Geyser Registration</title>
+<style>
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+.card { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+h2 { color: #2c3e50; margin-bottom: 20px; }
+input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+button { width: 100%; padding: 15px; background-color: #3498db; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.3s; }
+button:hover { background-color: #2980b9; }
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Student Registration</h2>
+<p>Register to receive Geyser alerts</p>
+<input type="email" id="email" placeholder="College Email ID">
+<input type="tel" id="phone" placeholder="Mobile Number">
+<button onclick="register()">Register & Allow Alerts</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+apiKey: "AIzaSyB-6AcwMCKuzu4utrI9MrD3T_iNaVVs0kM",
+authDomain: "collegegeyser.firebaseapp.com",
+projectId: "collegegeyser",
+storageBucket: "collegegeyser.firebasestorage.app",
+messagingSenderId: "955091461493",
+appId: "1:955091461493:web:1657c06ad47d176939f3c"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+async function register() {
+const email = document.getElementById('email').value;
+const phone = document.getElementById('phone').value;
+const permission = await Notification.requestPermission();
+
+if (permission === "granted") {
+db.collection("users").add({
+email: email,
+phone: phone,
+notificationsEnabled: true,
+regDate: new Date().toLocaleString()
+}).then(() => {
+alert("Registration Successful! You will now receive alerts.");
+});
+} else {
+alert("Please allow notifications to receive geyser updates!");
+}
+}
+</script>
+</body>
+</html>
